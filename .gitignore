@@ -2,4 +2,11 @@
 *.swo
 *.swp
 *.swn
-
+node_modules
+dist
+.vscode/*
+!.vscode/extensions.json
+backend/.venv
+.env*
+*.log
+*.pyc
