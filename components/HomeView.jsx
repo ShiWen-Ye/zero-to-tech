@@ -4,7 +4,7 @@
 // 打开页面时先用 site.js 的 home 打底，再用 useEffect 去 GET /api/profile，
 // 拿到后端数据后 setData 更新界面。因为要在浏览器里发请求，所以顶上写了 "use client"。
 // 请求失败时（比如后端没跑、跨源被拦）就保持打底数据、把错误打到控制台，页面不至于崩。
-// 注意：后端地址暂时写死在下面，跟着课件，这一节最后会把它收进 .env.local。
+// 后端地址来自 .env.local 的 NEXT_PUBLIC_API_BASE_URL，未配置时回退到 localhost:8000。
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Nav from "./Nav.jsx";
@@ -12,13 +12,15 @@ import PageHeading from "./PageHeading.jsx";
 import AnimatedCardGrid from "./AnimatedCardGrid.jsx";
 import { home } from "../data/site.js";
 
+const API = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
+
 export default function HomeView() {
   const [data, setData] = useState(home);
 
   useEffect(() => {
     async function loadProfile() {
       try {
-        const res = await fetch("http://localhost:8000/api/profile");
+        const res = await fetch(`${API}/api/profile`);
         if (!res.ok) {
           throw new Error(`主页数据加载失败：${res.status}`);
         }
